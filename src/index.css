@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Primary Colors - Corporate Trust */
+    --background: 210 25% 97%;
+    --foreground: 210 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 12%;
+
+    /* Deep Navy Blue - Primary Trust Color */
+    --primary: 210 60% 12%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Steel Gray - Industrial */
+    --secondary: 210 15% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted tones */
+    --muted: 210 20% 94%;
+    --muted-foreground: 210 15% 40%;
+
+    /* Gold Accent - UAE Premium */
+    --accent: 42 50% 54%;
+    --accent-foreground: 210 60% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 42 50% 54%;
+
+    --radius: 0.5rem;
+
+    /* WhatsApp Green - CTA Only */
+    --whatsapp: 142 70% 49%;
+    --whatsapp-foreground: 0 0% 100%;
+
+    /* Call Blue */
+    --call: 210 100% 50%;
+    --call-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Custom Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(210 60% 12%) 0%, hsl(210 40% 20%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 50% 54%) 0%, hsl(38 45% 45%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(210, 60%, 12%, 0.9) 0%, hsla(210, 40%, 20%, 0.8) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsla(210, 60%, 12%, 0.05);
+    --shadow-md: 0 4px 6px -1px hsla(210, 60%, 12%, 0.1), 0 2px 4px -2px hsla(210, 60%, 12%, 0.1);
+    --shadow-lg: 0 10px 15px -3px hsla(210, 60%, 12%, 0.1), 0 4px 6px -4px hsla(210, 60%, 12%, 0.1);
+    --shadow-xl: 0 20px 25px -5px hsla(210, 60%, 12%, 0.1), 0 8px 10px -6px hsla(210, 60%, 12%, 0.1);
+    --shadow-gold: 0 4px 14px -3px hsla(42, 50%, 54%, 0.4);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 15% 25%;
+    --sidebar-primary: 210 60% 12%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 94%;
+    --sidebar-accent-foreground: 210 60% 12%;
+    --sidebar-border: 210 20% 88%;
+    --sidebar-ring: 42 50% 54%;
+  }
+
+  .dark {
+    --background: 210 40% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 210 35% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 210 35% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 42 50% 54%;
+    --primary-foreground: 210 60% 12%;
+
+    --secondary: 210 25% 20%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 210 25% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 42 50% 54%;
+    --accent-foreground: 210 60% 12%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border: 210 25% 20%;
+    --input: 210 25% 20%;
+    --ring: 42 50% 54%;
+
+    --sidebar-background: 210 35% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 42 50% 54%;
+    --sidebar-primary-foreground: 210 60% 12%;
+    --sidebar-accent: 210 25% 18%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 210 25% 20%;
+    --sidebar-ring: 42 50% 54%;
+  }
+
+  /* RTL Support for Arabic */
+  [dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .bg-overlay-gradient {
+    background: var(--gradient-overlay);
+  }
+
+  /* Gold underline effect */
+  .gold-underline {
+    @apply relative inline-block;
+  }
+
+  .gold-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-1 bg-accent rounded-full;
+    transform: scaleX(0.3);
+    transform-origin: left;
+  }
+
+  /* Trust badge styling */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium;
+  }
+}
+
+@layer utilities {
+  /* Fade up animation */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Hover lift effect */
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Card shine effect on hover */
+  .card-shine {
+    @apply relative overflow-hidden;
+  }
+
+  .card-shine::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, transparent 40%, hsla(42, 50%, 54%, 0.1) 50%, transparent 60%);
+  }
+
+  .card-shine:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Industrial pattern overlay */
+  .industrial-pattern {
+    background-image: 
+      linear-gradient(30deg, hsla(210, 60%, 12%, 0.03) 12%, transparent 12.5%, transparent 87%, hsla(210, 60%, 12%, 0.03) 87.5%, hsla(210, 60%, 12%, 0.03)),
+      linear-gradient(150deg, hsla(210, 60%, 12%, 0.03) 12%, transparent 12.5%, transparent 87%, hsla(210, 60%, 12%, 0.03) 87.5%, hsla(210, 60%, 12%, 0.03)),
+      linear-gradient(30deg, hsla(210, 60%, 12%, 0.03) 12%, transparent 12.5%, transparent 87%, hsla(210, 60%, 12%, 0.03) 87.5%, hsla(210, 60%, 12%, 0.03)),
+      linear-gradient(150deg, hsla(210, 60%, 12%, 0.03) 12%, transparent 12.5%, transparent 87%, hsla(210, 60%, 12%, 0.03) 87.5%, hsla(210, 60%, 12%, 0.03));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+  }
+}
